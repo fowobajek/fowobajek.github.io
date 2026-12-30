@@ -1,0 +1,293 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Publication references | Biomarker Study Research</title>
+<link rel="icon" href="./gfap.svg"><style>
+:root { --ink:#102d43; --muted:#456276; --teal:#006b64; --rule:#d8e3e7; --paper:#f4f8fa; }
+html { font-size:16px; }
+body { margin:0; color:var(--ink); background:var(--paper); font:normal 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-variant-numeric:tabular-nums; }
+.container-fluid { padding:0; }
+.wrap { max-width:1200px; padding:24px 32px 36px; margin:auto; }
+.mast,.chart-title,.switches,.download-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.mast { justify-content:space-between; }
+.mast p { margin:0; font-size:16px; color:var(--muted); max-width:890px; }
+.badge-research { display:inline-block; background:#e2f2ef; border:1px solid #b2d8d1; color:#005851; font-size:13px; font-weight:600; padding:6px 12px; border-radius:20px; }
+.kicker { color:var(--teal); letter-spacing:.015em; font-weight:700; font-size:15px; line-height:1.3; }
+h1,h2 { color:var(--ink); font-weight:650; letter-spacing:-.025em; }
+h1 { margin:5px 0 7px; font-size:clamp(29px,3vw,40px); line-height:1.13; }
+h2 { font-size:21px; margin:0 0 10px; }
+a,a:visited { color:var(--teal); text-decoration:underline; text-underline-offset:2px; }
+a:hover { color:#0d4c73; }
+.notice { padding:13px 17px; margin:16px 0 19px; background:#e6eff3; border-left:3px solid #477c91; color:#294e64; font-size:14px; }
+.layout { display:grid; grid-template-columns: minmax(295px,31%) minmax(0,1fr); align-items:start; gap:22px; }
+.card { background:white; border:1px solid var(--rule); border-radius:15px; padding:22px 24px; box-shadow:0 4px 8px #18365004; }
+.muted,.bounds,.plot-caption,footer { color:var(--muted); font-size:14px; }
+.muted { margin:0 0 17px; }
+.bounds { background:#f3f7f8; padding:11px 14px; border-radius:8px; margin:0 0 16px; font-size:13px; }
+.bounds::first-line { font-weight:600; }
+.profile .shiny-input-container:not(.shiny-input-container-inline) { width:100%; min-width:0; margin-bottom:12px; }
+.profile label { font-size:14px; font-weight:590; margin:0 0 4px; }
+.form-control { height:40px; padding:7px 10px; border:1px solid #b5c8d0; border-radius:7px; font-size:15px; box-shadow:none; color:var(--ink); }
+.form-control:focus { border-color:#00776f; box-shadow:0 0 0 2px #00776f1f; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+.metric { display:flex; flex-direction:column; padding:0 12px; border-right:1px solid var(--rule); }
+.metric:last-child { border:0; }
+.metric-label { font-weight:610; font-size:15px; }
+.metric strong { line-height:1.2; margin:3px 0; font-size:clamp(23px,2.3vw,30px); font-weight:620; letter-spacing:-.035em; color:var(--teal); }
+
+.chart-title { justify-content:space-between; gap:6px; margin-bottom:12px; }
+.chart-title h2 { margin:0; }
+.switches { gap:8px 20px; margin-bottom:2px; }
+.switches .shiny-input-container:not(.shiny-input-container-inline),.switches .checkbox { margin:0; width:auto; }
+.switches label { color:#36566a; font-size:14px; line-height:21px; }
+input[type=checkbox] { accent-color:var(--teal); cursor:pointer; }
+.diamond { color:var(--ink); font-size:16px; margin-right:6px; }
+.plot-caption { margin:6px 0 10px; font-size:13px; }
+details { margin-top:10px; }
+summary { display:list-item; color:var(--teal); cursor:pointer; font-size:14px; font-weight:580; }
+details[open] summary { margin-bottom:12px; }
+.levels { width:100%; border-collapse:collapse; font-size:14px; }
+.levels td,.levels th { padding:7px 10px; text-align:right; border-bottom:1px solid var(--rule); }
+.levels th { background:var(--paper); }
+.levels td:first-child,.levels th:first-child { text-align:left; }
+.download-row { margin-top:16px; border-top:1px solid var(--rule); padding-top:16px; }
+.btn.save,.btn.reset { border:1px solid #a8c9cd; border-radius:7px; padding:9px 14px; font-weight:560; text-decoration:none; color:var(--teal); background:white; font-size:14px; }
+.btn.reset { width:100%; }
+.btn.save:hover,.btn.reset:hover { background:#ecf7f5; color:#05534c; border-color:#659995; }
+.btn.save:first-child { border-color:var(--teal); background:var(--teal); color:white; }
+.btn.save:first-child:hover { background:#00524c; }
+.warning { border-top:3px solid #b65724; background:#fffbf6; }
+.warning h2 { color:#853c17; }
+.warning p { margin-bottom:0; }
+footer { margin-top:24px; border-top:1px solid #d5e0e5; padding-top:18px; }
+footer strong { color:var(--ink); }
+:focus-visible { outline:3px solid #238797; outline-offset:3px; }
+@media (max-width:870px) {
+  .wrap { padding:24px 18px; }
+  .layout { gap:14px; grid-template-columns:285px minmax(0,1fr); }
+  .card { padding:18px 16px; }
+  
+  .metric { padding:0 10px; }
+
+  .chart-title { align-items:flex-start; flex-direction:column; }
+  .download-row { gap:8px; }
+}
+@media (max-width:720px) {
+  .wrap { padding:18px 13px 30px; }
+  .layout { display:flex; flex-direction:column; align-items:stretch; }
+  .mast p { font-size:15px; }
+  .notice { margin:14px 0; padding:11px 12px; }
+  .metric strong { font-size:clamp(23px,6.6vw,32px); }
+  .metric-label { font-size:13.5px; }
+
+  .switches { gap:5px 12px; }
+  .btn.save { padding:9px 10px; font-size:13px; }
+}
+@media (max-width:360px) {
+  .metric { padding:0 7px; }
+  .metric-label { font-size:12px; }
+  .wrap { padding-left:9px; padding-right:9px; }
+  .levels td,.levels th { padding:6px 5px; }
+}
+.segment .form-group,.segment .shiny-options-group { margin:0; padding:0; }
+.segment .shiny-input-container.shiny-input-radiogroup { width:100%; }
+.segment .shiny-options-group { display:flex; background:#e9f0f3; border-radius:9px; padding:4px; }
+.segment .radio-inline { margin:0; padding:0; flex:1 1 0; }
+.segment .radio-inline input { position:absolute; width:1px; height:1px; opacity:0; margin:0; }
+.segment .radio-inline span { display:block; font-size:14px; font-weight:600; color:var(--muted); text-align:center; cursor:pointer; padding:6px 12px; line-height:21px; border-radius:6px; }
+.segment .radio-inline input:checked+span { background:var(--ink); color:#fff; }
+.segment .radio-inline input:focus-visible+span { outline:3px solid #289692; outline-offset:2px; }
+.profile .segment { margin:14px 0; }
+.profile .segment .radio-inline { margin:0; }
+.profile .pair>div { min-width:0; }
+.profile .form-control { font-size:14px; }
+.field-group { border-top:1px solid var(--rule); padding-top:14px; margin-top:2px; }
+.gfap { --marker:#006b64; }
+.nfl { --marker:#3758a1; }
+.field-group h3 { font-size:16px; font-weight:650; color:var(--marker); margin:0 0 8px; }
+.marker-head h2::before,.field-group h3::before { content:""; display:inline-block; width:9px; height:9px; margin:0 8px 2px 0; border-radius:50%; background:var(--marker); }
+.result-grid { display:grid; gap:14px; }
+.result-grid.paired { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.marker-card { padding:16px 20px; }
+.marker-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+.marker-head h2 { margin:0; font-size:19px; font-weight:650; color:var(--marker); }
+.marker-head span { font-size:14px; color:var(--muted); }
+.metric-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:12px; }
+.metric-row .metric { text-align:center; padding:0 6px; }
+.metric-label { color:var(--muted); font-size:13px; font-weight:500; }
+.metric strong { color:var(--marker); margin:3px 0 0; }
+.units,.export-note { font-size:13px; color:var(--muted); }
+.units { margin:7px 0 14px; padding-left:3px; }
+.export-note { margin:11px 0 0; }
+.chart-title { margin-bottom:6px; }
+.chart .segment .shiny-options-group { padding:3px; }
+.chart .segment .radio-inline span { padding:5px 15px; }
+#profile { color:#415d6c; font-size:14px; margin:0 0 12px; }
+.explain { margin:18px 4px 0; color:var(--muted); font-size:14px; }
+.explain strong { color:var(--ink); }
+.warning { padding:16px 19px; }
+.warning h2 { font-size:18px; }
+.warning p { font-size:14px; }
+@media (max-width:1050px) {
+  .result-grid { gap:10px; }
+  .marker-card { padding:14px 12px; }
+  .metric-row .metric { padding:0 2px; }
+  .metric-label { font-size:12.5px; }
+}
+@media (min-width:721px) and (max-width:955px), (max-width:620px) {
+  .result-grid.paired { grid-template-columns:1fr; }
+  .marker-card { padding:12px 15px; }
+  .metric-row { margin-top:7px; }
+  .marker-head { padding-bottom:8px; }
+  .metric strong { font-size:24px; }
+}
+@media (max-width:720px) {
+  .profile .form-control { font-size:16px; }
+  .profile .segment,.profile label { margin-bottom:7px; }
+  .profile .segment .radio-inline { margin:0; }
+  .chart-title { flex-direction:row; align-items:center; }
+  .chart .segment .radio-inline span { font-size:13px; padding:5px 8px; }
+  .mast p { font-size:14px; }
+  .marker-head h2,.chart-title h2 { font-size:18px; }
+  .explain { margin-top:12px; }
+  .form-control { height:39px; }
+}
+@media (max-width:360px) {
+  .segment .radio-inline span { padding:5px; }
+  .profile .form-control { font-size:14px; }
+  .chart-title { gap:10px; }
+}
+.segment .control-label { position:absolute; width:1px; height:1px; padding:0; border:0; overflow:hidden; clip:rect(0,0,0,0); margin:-1px; }
+.aside-heading { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+.aside-heading h2 { margin:0; }
+.aside-heading a,.quick-nav a,.return-top a { font-weight:550; font-size:13px; }
+.quick-nav { display:none; }
+.return-top { text-align:right; margin:9px 0 0; }
+.batch-panel { margin-top:23px; padding:17px 22px; }
+.batch-panel summary { font-size:16px; }
+.batch-panel>p,.batch-layout { font-size:14px; color:var(--muted); }
+.batch-layout { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:26px;
+                border-top:1px solid var(--rule); padding-top:15px; margin-top:15px; }
+.batch-layout>div { min-width:0; }
+.batch-layout .form-group { margin:12px 0 0; }
+.batch-layout .shiny-file-input-progress { margin:7px 0; height:10px; }
+.batch-layout .btn-file { height:40px; padding:9px 12px; }
+.batch-layout h3 { font-size:18px; font-weight:650; margin:0 0 7px; color:var(--ink); }
+.file-error { color:#8d4316; }
+.batch-buttons { display:flex; flex-wrap:wrap; gap:10px; }
+.clear-batch { border-radius:7px; border-color:#c3d6dc; }
+code { background:#e9f2f3; color:#135b58; }
+#measurements,#results,#batch { scroll-margin-top:12px; }
+@media (max-width:720px) {
+  .quick-nav { display:flex; gap:22px; margin:5px 0 12px; }
+  .aside-heading a { display:none; }
+  .batch-layout { grid-template-columns:1fr; gap:10px; }
+  .batch-panel { padding:16px; }
+}
+#curve img { max-width:100%; object-fit:contain; }
+.mast p strong { color:var(--ink); font-weight:650; }
+.notice .ref-jump { display:inline-block; margin-left:6px; font-weight:600; }
+.publications { margin-top:20px; scroll-margin-top:12px; }
+.publications>p,.publications .ref-note { color:var(--muted); font-size:14px; margin:0; }
+.publications ol { padding:0; list-style:none; margin:16px 0 0; }
+.publications li { display:grid; grid-template-columns: minmax(140px,18%) 1fr; gap:0 20px; padding:16px 0; border-top:1px solid var(--rule); line-height:1.5; }
+.ref-role { font-weight:650; font-size:15px; color:var(--teal); }
+.publications li:nth-child(2) .ref-role { color:#3758a1; }
+.ref-info { min-width:0; font-size:14px; }
+.ref-info p { margin:0 0 6px; }
+.ref-info cite { font-style:normal; font-weight:550; }
+.ref-links { display:flex; flex-wrap:wrap; gap:6px 21px; margin-top:8px; overflow-wrap:anywhere; font-size:13px; font-weight:550; }
+.publications .ref-credit { border-top:1px solid var(--rule); padding-top:14px; font-size:13px; }
+.local-note strong { color:var(--ink); }
+a[aria-busy="true"] { opacity:.7; cursor:progress; }
+#download-status:not(:empty) { position:fixed; z-index:100; bottom:16px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; font-size:14px; border-radius:9px; padding:12px 18px; width:max-content; max-width:90%; box-shadow:0 4px 12px #142f4520; }
+@media (max-width:720px) {
+  .mast .kicker { font-size:14px; }
+  .notice .ref-jump { margin-left:0; }
+  .publications li { grid-template-columns:1fr; gap:6px; }
+  .publications { padding:17px 16px; }
+}
+.ref-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px; }
+.ref-heading h2 { margin:0; }
+.ref-heading a { font-size:14px; font-weight:550; }
+.source-link { margin:8px 0 0; }
+* {box-sizing:border-box} .wrap {max-width:980px} h2 {line-height:1.25}
+</style></head><body><main class="wrap">
+<div class="kicker">Thomas Frisell Research Group</div>
+<h1>Biomarker Study Research</h1>
+<a href="./">Open the GFAP and NfL calculator</a>
+<section id="references" class="card publications" aria-labelledby="publications-heading">
+  <div class="ref-heading">
+    <h2 id="publications-heading">Publication references</h2>
+    <a id="cite-all" href="references.ris" download="GFAP-NfL-references.ris">Download 3 citations (.ris)</a>
+  </div>
+  <p>The first two studies provide reference values for glial fibrillary acidic protein (GFAP) and neurofilament light chain (NfL).</p>
+  <ol>
+    <li>
+      <div class="ref-role">GFAP reference</div>
+      <div class="ref-info">
+        <p>
+          Maleska Maceski A, Benkert P, Einsiedler M, et al.
+           
+          <cite>GFAP and NfL as predictors of disease progression and relapse activity in fingolimod-treated multiple sclerosis.</cite>
+           
+          <em>Brain.</em>
+           
+          2026, 149(7), 2295–2307.
+        </p>
+        <p class="ref-note">Supplementary Tables 3 and 4 provide sex-specific reference values. Figure 3 identifies the assay scale.</p>
+        <div class="ref-links">
+          <a href="https://doi.org/10.1093/brain/awaf433" target="_blank" rel="noopener noreferrer">DOI 10.1093/brain/awaf433</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/41237262/" target="_blank" rel="noopener noreferrer">PubMed 41237262</a>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="ref-role">NfL reference</div>
+      <div class="ref-info">
+        <p>
+          Benkert P, Meier S, Schaedelin S, et al.
+           
+          <cite>Serum neurofilament light chain for individual prognostication of disease activity in people with multiple sclerosis: a retrospective modelling and validation study.</cite>
+           
+          <em>The Lancet Neurology.</em>
+           
+          2022, 21(3), 246–257.
+        </p>
+        <p class="ref-note">Supplementary Table 3 gives age- and BMI-specific values. Section 4 describes the optional EDTA plasma conversion.</p>
+        <div class="ref-links">
+          <a href="https://doi.org/10.1016/S1474-4422(22)00009-6" target="_blank" rel="noopener noreferrer">DOI 10.1016/S1474-4422(22)00009-6</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/35182510/" target="_blank" rel="noopener noreferrer">PubMed 35182510</a>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="ref-role">GFAP assay conversion</div>
+      <div class="ref-info">
+        <p>
+          Willemse EAJ, Sandgren S, Benkert P, et al.
+           
+          <cite>Serum GFAP as a biomarker for progression in multiple sclerosis: assay comparison and a large reference database of healthy controls.</cite>
+           
+          <em>Clinical Chemistry and Laboratory Medicine.</em>
+           
+          2026, 64(5), 1046–1053.
+        </p>
+        <p class="ref-note">Figure 1 gives the equation used to estimate Simoa serum GFAP from Roche Elecsys measurements.</p>
+        <div class="ref-links">
+          <a href="https://doi.org/10.1515/cclm-2025-1480" target="_blank" rel="noopener noreferrer">DOI 10.1515/cclm-2025-1480</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/41453834/" target="_blank" rel="noopener noreferrer">PubMed 41453834</a>
+        </div>
+      </div>
+    </li>
+  </ol>
+  <p class="ref-credit">
+    GFAP reference values were adapted from the published tables under 
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0.</a>
+     
+    The estimates use independent fits to the rounded values for each biomarker.
+  </p>
+</section>
+<footer>Independent estimates for research use only. Do not use for clinical decisions.</footer>
+</main></body></html>

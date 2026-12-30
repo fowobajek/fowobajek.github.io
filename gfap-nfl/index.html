@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#006b64">
+  <meta name="referrer" content="no-referrer">
+  <title>Thomas Frisell Research Group | Biomarker Study Research</title>
+  <meta name="description" content="Research calculator for serum GFAP and NfL. Explore adjusted Z-scores, percentiles and reference curves, score a CSV or download a report.">
+  <meta property="og:title" content="Biomarker Study Research | Thomas Frisell Research Group">
+  <meta property="og:description" content="Explore serum GFAP and NfL reference values in an independent R Shiny calculator. For research use only.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./gfap.svg">
+  <link rel="stylesheet" href="./shinylive/style-resets.css">
+  <link rel="stylesheet" href="./shinylive/shinylive.css">
+  <style>
+    html,body { margin:0; width:100%; height:100%; background:#f4f8fa; }
+    #root { height:100%; height:100dvh; width:100%; }
+    #startup { position:fixed; z-index:9999; inset:0; display:grid; overflow:auto; background:#f4f8fa; color:#102d43; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    #startup section { box-sizing:border-box; margin:auto; width:min(610px,100%); padding:36px 26px; }
+    #startup .name { color:#006b64; display:flex; gap:11px; align-items:center; font-size:15px; font-weight:650; }
+    #startup h1 { font-size:clamp(29px,5.5vw,41px); font-weight:670; margin:15px 0 6px; line-height:1.13; letter-spacing:-.03em; }
+    #startup p { margin:0; color:#405d70; line-height:1.55; }
+    #startup .progress-wrap { margin:28px 0 24px; }
+    #startup #state { color:#102d43; font-size:15px; font-weight:600; }
+    #startup .track { margin-top:10px; height:4px; background:#d5e5e6; border-radius:4px; overflow:hidden; }
+    #startup .track::after { display:block; content:""; height:100%; width:45%; background:#00776f; border-radius:4px; animation:loading 1.65s ease-in-out infinite alternate; }
+    @keyframes loading { from { transform:translateX(0); } to { transform:translateX(123%); } }
+    @media(prefers-reduced-motion:reduce) { #startup .track::after { animation:none; width:100%; } }
+    #startup .note { font-size:14px; }
+    #startup nav { display:flex; gap:12px 24px; flex-wrap:wrap; margin-top:18px; }
+    #startup a { color:#006b64; text-decoration:underline; text-underline-offset:3px; font-size:14px; font-weight:600; }
+    #startup [hidden] {display:none;}
+  </style>
+</head>
+<body>
+  <div id="startup">
+    <section>
+      <div class="name"><img src="./gfap.svg" width="36" height="36" alt="">Thomas Frisell Research Group</div>
+      <h1>Biomarker Study Research</h1>
+      <p>Serum GFAP and NfL reference calculator</p>
+      <div class="progress-wrap">
+        <p id="state" role="status">Loading R and Shiny in your browser…</p>
+        <div class="track" aria-hidden="true"></div>
+      </div>
+      <p class="note" id="hint">The first visit downloads the R software and can take a minute. Calculations run on your device. Use only de-identified data.</p>
+      <noscript><style>#startup .progress-wrap,#hint{display:none}</style><p>JavaScript is required. You can also download the R app and run it locally.</p></noscript>
+      <nav aria-label="Resources">
+        <a href="./references.html" target="_blank" rel="noopener">Publication references</a>
+        <a href="./GFAP-NfL-R.zip" download>Download the R app (.zip)</a>
+        <a id="retry" href="./" hidden>Try again</a>
+      </nav>
+    </section>
+  </div>
+  <div id="root" inert></div>
+  <script type="module">
+    const splash = document.getElementById("startup");
+    const root = document.getElementById("root");
+    const status = document.getElementById("state");
+    const hint = document.getElementById("hint");
+    const retry = document.getElementById("retry");
+    function explain(message) {
+      status.textContent = message;
+      hint.textContent = "Open this page in a current browser with JavaScript and service workers enabled, or download the R app and run it locally.";
+      splash.querySelector(".track").hidden = true;
+      retry.hidden = false;
+    }
+    const delayed = setTimeout(() => {
+      if (!retry.hidden) return;
+      hint.textContent = "The first download may take longer on a slow connection. Keep this page open or download the R app for local use.";
+      retry.hidden = false;
+    }, 35000);
+    async function launch() {
+      if (!window.isSecureContext || !navigator.serviceWorker || !window.WebAssembly) {
+        explain("This browser cannot start the R session.");
+        return;
+      }
+      const [, { runApp }, response] = await Promise.all([
+        import("./shinylive/load-shinylive-sw.js"),
+        import("./shinylive/shinylive.js"),
+        fetch("./app.json", {mode:"same-origin"})
+      ]);
+      if (!response.ok) throw new Error("App files unavailable");
+      const files = await response.json();
+      runApp(root, "viewer", { startFiles:files }, "r");
+      const observe = setInterval(() => {
+        const doc = root.querySelector("iframe")?.contentDocument;
+        if (doc?.querySelector("#summary .metric")) {
+          clearInterval(observe);
+          clearTimeout(delayed);
+          root.removeAttribute("inert");
+          splash.remove();
+        } else if (doc?.querySelector("#age")) {
+          status.textContent = "Preparing the two reference examples…";
+        } else if (root.querySelector(".error-message, .shiny-error, .shiny-output-error")) {
+          explain("The calculator could not finish loading.");
+        }
+      }, 160);
+    }
+    launch().catch(() => explain("The calculator could not start."));
+  </script>
+</body>
+</html>
