@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaggle projects · Kayode Fowobaje</title>
+<meta name="description" content="NFL receiver tracking, PawPost portrait ranking and Novartis survival prediction. Three Kaggle projects by Kayode Fowobaje.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#182f33;font:17px/1.6 system-ui,sans-serif}
+main,nav,footer{max-width:1020px;margin:auto;padding:0 5%}
+nav,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.88rem;padding-block:24px}
+a{color:#075e56;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#943f20}a:focus-visible{outline:3px solid #e8ad41;outline-offset:4px}
+header{padding:42px 0 32px;border-top:1px solid #bdcbc5}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:.3em 0;letter-spacing:-.03em}h1{font-size:clamp(44px,7vw,72px)}h2{font-size:clamp(29px,4vw,40px)}
+p{max-width:62ch;margin:.8em 0}header p{font-size:1.15rem;color:#455960}small{font-size:.77rem;letter-spacing:.1em;color:#735031;font-weight:650;text-transform:uppercase}
+article{border-top:1px solid #bdcbc5;display:grid;grid-template-columns:1fr 180px;gap:36px;padding:38px 0}
+aside{background:#e5efeb;color:#174e46;text-align:center;padding:20px 10px;align-self:start;border-radius:5px;font-size:.86rem}
+strong{font:normal 2.45rem Georgia,serif;display:block;font-variant-numeric:tabular-nums}article div div{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.94rem}
+footer{border-top:1px solid #bdcbc5;color:#455960}details{margin:14px 0}summary{cursor:pointer;color:#075e56;font-weight:600}details p{font-size:.93rem}
+@media(max-width:680px){article{display:flex;flex-direction:column;gap:14px}aside{width:100%;display:flex;align-items:center;text-align:left;gap:18px;padding:12px 18px}strong{font-size:1.9rem;white-space:nowrap}header{padding:20px 0}nav,footer{font-size:.82rem}}
+</style>
+</head>
+<body>
+<nav aria-label="Portfolio"><a href="/">Kayode Fowobaje, PhD</a><a href="https://github.com/fowobajek/fowobajek.github.io/tree/main/kaggle">Explore on GitHub ↗</a></nav>
+<main>
+<header><small>Competition portfolio · 2027</small><h1>Kaggle projects</h1>
+<p>What should a coach watch first? Which photo should an adopter send? How well does a survival model travel between studies?</p></header>
+<article id="nfl"><div><small>NFL Big Data Bowl 2027 · Open Track</small>
+<h2>How much room did he have?</h2>
+<p>A rookie covered 6.71 yards in the time he needed to cover six at the Combine. Only 5.17 went downfield. Comparing the same time window on each route helps a coach see the difference between speed and direction.</p>
+<details><summary>What changed in film review?</summary><p>Accounting for the initial distance to the defender changed the first clip in 41 of 145 receiver-weeks. The separate scouting test found little predictive value in adding Combine route pace to sprint times. The coaching analysis remains exploratory.</p></details>
+<div><a href="https://github.com/fowobajek/fowobajek.github.io/tree/main/kaggle/nfl-big-data-bowl-2027">R code and analysis</a><a href="https://www.kaggle.com/code/fowobajek/beyond-the-40-how-much-room-did-he-have?scriptVersionId=391087445">Kaggle notebook</a></div></div>
+<aside><strong>466</strong>Matched NFL go routes</aside></article>
+<article id="pawpost"><div><small>PetFinder.my · AI Fur Good · Main Track</small>
+<h2>PawPost</h2>
+<p>Adopters can turn a pet portrait into a thank-you card for the person who fostered their pet. A model running in the browser suggests a picture and leaves close calls to the adopter.</p>
+<details><summary>What does the AUROC measure?</summary><p>The model ranked portraits on a reused benchmark of 1,504 held-out photos. The 95% interval was 0.9173–0.9443. The hackathon judges the product separately. Payments are simulated.</p></details>
+<div><a href="https://fowobajek.github.io/pawpost/">Try the app</a><a href="https://github.com/fowobajek/pawpost">Source code</a><a href="https://youtu.be/ox3yakbNbzM">Watch the demo</a><a href="https://www.kaggle.com/code/fowobajek/pawpost-which-photo-deserves-the-star?scriptVersionId=391163572">Kaggle notebook</a></div></div>
+<aside><strong>0.9310</strong>Held-out portrait AUROC</aside></article>
+<article id="novartis"><div><small>Novartis · Breast Cancer Progression Prediction</small>
+<h2>Ranking progression after Day 99</h2>
+<p>Version 7 improved validation on registry patients but scored 0.68 on the public leaderboard. Version 4 leads my submissions at 0.69. The competition gives equal weight to rankings in the registry and clinical trial populations.</p>
+<details><summary>Why can validation and competition scores differ?</summary><p>The same 300 registry folds gave average C-indices of 0.67503 for Version 6 and 0.68014 for Version 7. These folds reuse patients and cannot measure performance in the hidden trial cohort. This work is for the competition only and has no clinical use.</p></details>
+<div><a href="https://github.com/fowobajek/fowobajek.github.io/tree/main/kaggle/novartis">Methods and results</a><a href="https://www.kaggle.com/competitions/novartis-breastcancer/leaderboard">Leaderboard</a></div></div>
+<aside><strong>0.69</strong>Best public C-index</aside></article>
+</main><footer><span>Results as of 1 January 2027</span><a href="https://www.kaggle.com/fowobajek">Kaggle profile ↗</a></footer>
+</body></html>
