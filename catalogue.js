@@ -1,5 +1,5 @@
 'use strict'
-// Update only the four published cards. No account-wide feed or private credentials.
+// Only the approved public repositories and project pages can refresh their cards.
 ;(() => {
   const year=document.getElementById('current-year')
   if(year) year.textContent=String(Math.max(2027,new Date().getFullYear()))
@@ -8,6 +8,7 @@
   const owner='fowobajek'
   const root='https://api.github.com/repos/'+owner+'/'
   const allowed=new Set(['novartis-breast-cancer-progression','nfl-big-data-bowl-2027','pawpost'])
+  const hosted=new Map([['gfap-nfl','app'],['farmedge','report']])
   const formatter=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
   const ttl=30*60*1000
   const options={credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'}
@@ -18,14 +19,14 @@
     return html?res.text():res.json()
   }
   async function readSource(name,id,signal){
-    if(name==='gfap-nfl' && id==='app'){
+    if(hosted.has(name) && hosted.get(name)===id){
       const [changes,html]=await Promise.all([
-        get(root+'fowobajek.github.io/commits?path=gfap-nfl&per_page=1',signal),
-        get('/gfap-nfl/',signal,true)
+        get(root+'fowobajek.github.io/commits?path='+name+'&per_page=1',signal),
+        get('/'+name+'/',signal,true)
       ])
-      // Read only the published description. Never load the calculator runtime here.
+      // Read the public description without executing the linked project.
       const meta=html.match(/<meta\s+name=["']description["']\s+content=["'][^>]*>/i)
-      if(!meta || !Array.isArray(changes)) throw Error('Unexpected calculator metadata')
+      if(!meta || !Array.isArray(changes)) throw Error('Unexpected project metadata')
       const head=new DOMParser().parseFromString(meta[0],'text/html')
       return {updated:changes[0]?.commit?.committer?.date,description:head.querySelector('meta[name=description]')?.content}
     }
@@ -38,7 +39,7 @@
 
   async function refresh(card){
     const {name,id,original}=card.dataset
-    if(!allowed.has(name) && name!=='gfap-nfl') return
+    if(!allowed.has(name) && !hosted.has(name)) return
     const time=card.querySelector('time'), summary=card.querySelector('p')
     const baseline=time.dateTime, copy=summary.textContent
     const key='kf-project-v1:'+name+':'+id

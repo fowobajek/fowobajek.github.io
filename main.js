@@ -96,14 +96,20 @@ function filterProjects(button){
   choose(button,groups)
   const subject=button.dataset.subject
   grid.dataset.view=subject
-  // Keep the four additions together at the start of their own subject views.
-  const order=subject==='All'?cards:cards.slice().sort((a,b)=>Number(b.matches('.repo'))-Number(a.matches('.repo')))
+  // Lead the subject view with the new case study. Preserve the editorial order in All.
+  const priority=card=>card.dataset.name==='farmedge'?2:Number(card.matches('.repo'))
+  const order=subject==='All'?cards:cards.slice().sort((a,b)=>priority(b)-priority(a))
   for(const card of order)card.hidden=!(subject==='All'||card.dataset.subject===subject)
   grid.replaceChildren(...order)
   $('#projects-status').textContent=cards.filter(c=>!c.hidden).length+' projects shown. '+(subject==='All'?'All subjects':subject)+'.'
   updateNav()
 }
 function visitSubject(){
+  if(location.hash==='#project-farmedge'){
+    filterProjects(filters.find(b=>b.dataset.subject==='Data science'))
+    $('#project-farmedge').scrollIntoView({block:'start',behavior:'instant'})
+    return
+  }
   const match=filters.find(b=>subjectHash(b)===location.hash)
   if(match)filterProjects(match)
 }
@@ -140,12 +146,12 @@ function showProject(project){
     '<div class="case-footer"><span class="method">'+html(p.methods)+'</span>'+source+'</div>'
   if(p.home){
     const buttons=document.querySelector('#project-'+p.slug+' .repo-links').cloneNode(true)
-    if(p.references){
-      const references=$('a',buttons).cloneNode(true)
-      references.href=p.references
-      references.removeAttribute('aria-label')
-      references.firstChild.textContent='References'
-      buttons.insertBefore(references,buttons.lastElementChild)
+    if(p.references||p.challenge){
+      const extra=$('a',buttons).cloneNode(true)
+      extra.href=p.references||p.challenge
+      extra.removeAttribute('aria-label')
+      extra.firstChild.textContent=p.challenge?'Zindi challenge':'References'
+      buttons.insertBefore(extra,buttons.lastElementChild)
     }
     $('.exhibit',caseDialog).before(buttons)
   }
