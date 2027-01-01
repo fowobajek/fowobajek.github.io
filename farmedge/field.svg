@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="384" viewBox="0 0 640 384" role="img" aria-labelledby="title description">
+<title id="title">FarmEdge • Maize and cowpea</title>
+<desc id="description">A maize stalk and a cowpea vine against the rising sun and furrows of a field. Circuit tracks trace the path from the plants to a small processor.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dfebdd"/><stop offset="1" stop-color="#fff0cb"/></linearGradient>
+ <linearGradient id="gold" x2=".25" y2="1"><stop stop-color="#f8c763"/><stop offset="1" stop-color="#dd753c"/></linearGradient>
+ <linearGradient id="field" x2=".2" y2="1"><stop stop-color="#54987c"/><stop offset="1" stop-color="#237260"/></linearGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#326657" opacity=".29"/></pattern>
+ <g id="leaf">
+  <path d="M0 0 C-14 -12 -15 -44 19 -61 Q37 -70 41 -78 C45 -49 54 -26 39 -10 Q24 7 0 0" fill="#38815b"/>
+  <path d="M0 0 Q33 -39 41 -78 C45 -49 54 -26 39 -10 Q24 7 0 0" fill="#145344"/>
+  <path d="M0 0 Q33 -39 41 -78 M12 -16 Q23 -16 34 -22 M21 -30 Q31 -31 39 -36 M29 -46 L39 -50 M12 -16 Q6 -26 5 -33 M21 -30 Q16 -40 16 -47 M29 -46 L27 -55" fill="none" stroke="#abd086" stroke-width="1.25"/>
+ </g>
+ <path id="pins" d="M-21 -31v-9m14 9v-9m14 9v-9m14 9v-9"/>
+ <circle id="via" r="4.3" fill="#155447" stroke="#efcc78" stroke-width="2.2"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v384H0z"/>
+<path fill="url(#grid)" d="M0 0h190v214H0zM470 0h170v190H470z"/>
+<g fill="none" stroke="#e0b461" opacity=".7"><circle cx="429" cy="143" r="96"/><circle cx="429" cy="143" r="106" stroke-dasharray="2 7"/></g>
+<circle fill="url(#gold)" cx="429" cy="143" r="84"/>
+<path fill="none" stroke="#fff9de" stroke-width="3" stroke-linecap="round" d="M296 109h105m-76 -7h42m101 51h101m-82 7h30M51 74h78m-31 -8h50"/>
+<path d="M0 178 Q56 152 108 173 T259 178 Q332 145 411 171 T535 166 Q597 139 640 142 V384H0" fill="#acc490"/>
+<path d="M0 189 Q77 179 158 202 T356 198 Q501 157 640 191 V384H0" fill="#739e66"/>
+<path d="M0 205 Q270 175 640 227 V384H0" fill="#d9b866"/>
+<path d="M0 219 Q273 197 640 239 V384H0" fill="url(#field)"/>
+<path d="M269 210 Q471 211 640 271V258 Q464 212 269 210 M260 210 Q508 234 638 338L640 309 Q458 225 260 210 M253 211 Q444 245 501 384H554 Q459 234 253 211 M222 212 Q321 254 323 384H369 Q330 242 222 212 M189 211 Q145 247 80 384H0 Q103 241 189 211" fill="#cad080" opacity=".78"/>
+<path d="M0 269 Q124 236 316 283 T640 268V384H0" fill="#1e6654"/>
+<path d="M0 317 Q117 268 273 299 T640 304V384H0" fill="#114739"/>
+<!-- The long parallel veins and clasping leaves of maize -->
+<path d="M218 344 Q218 162 226 83" fill="none" stroke="#194d38" stroke-width="11"/>
+<path d="M215 333 Q215 186 224 84" fill="none" stroke="#a9ba62" stroke-width="3"/>
+<path d="M225 110 Q200 72 179 57 M225 103 Q226 53 212 27 M225 95 Q239 49 259 36 M225 91 L230 22 M220 83 Q204 51 185 40 M225 103 Q242 79 269 65" fill="none" stroke="#947037" stroke-linecap="round" stroke-width="3.3"/>
+<g fill="#205e41">
+ <path d="M223 146 Q157 46 69 92 Q148 73 197 147 L222 169"/>
+ <path d="M220 180 Q264 72 355 79 Q296 91 257 167 L220 193"/>
+ <path d="M221 254 Q147 106 40 158 Q95 150 125 200 T218 265"/>
+ <path d="M219 288 Q251 165 368 174 Q310 174 266 252 L218 312"/>
+</g>
+<g fill="#589745">
+ <path d="M223 146 Q157 46 69 92 Q158 63 223 160"/>
+ <path d="M220 180 Q264 72 355 79 Q276 79 220 193"/>
+ <path d="M220 249 Q135 95 40 158 Q107 136 153 197 Q192 246 220 249"/>
+ <path d="M218 297 Q278 156 368 174 Q254 132 218 297"/>
+</g>
+<path d="M223 159 Q153 67 72 91 M220 191 Q281 78 349 80 M216 251 C147 190 135 126 43 157 M220 298 Q284 164 364 174" fill="none" stroke="#abc971" stroke-width="2"/>
+<path d="M215 322 Q195 253 92 257 Q143 259 189 321 L218 342" fill="#61964a"/>
+<path d="M211 317 Q166 260 96 257" stroke="#cbd47c" stroke-width="2" fill="none"/>
+<!-- Cowpea vine and trifoliate leaves -->
+<path d="M327 335 Q316 281 383 247 Q419 223 435 194 M363 258 Q357 240 328 227 M382 246 Q422 254 467 224" stroke="#8ab467" stroke-width="5" fill="none"/>
+<use href="#leaf" transform="translate(431 202) rotate(-23) scale(.85)"/>
+<use href="#leaf" transform="translate(431 202) rotate(34) scale(.9)"/>
+<use href="#leaf" transform="translate(431 202) rotate(-81) scale(.83)"/>
+<use href="#leaf" transform="translate(354 247) rotate(-43) scale(.72)"/>
+<use href="#leaf" transform="translate(354 247) rotate(-107) scale(.78)"/>
+<use href="#leaf" transform="translate(422 244) rotate(37) scale(.75)"/>
+<path d="M399 245 Q402 235 390 229 Q393 243 399 245 M400 244 Q409 228 421 232 Q412 245 400 244" fill="#ffe5c0"/>
+<circle cx="400" cy="244" r="4" fill="#e0ae48"/>
+<g fill="none" stroke="#efcc78" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M82 304 L112 334 H276 L302 308 H430 L447 291 H490 M31 359 H334 L368 325 H456 L477 304 H490 M383 355 H465 L501 319 M477 259 L502 277 M523 259 V220 L570 173 M556 279 H579 L625 233 M556 293 H590 L623 326 M556 307 H571 L610 346 M524 325 V372"/>
+ <use href="#via" x="82" y="304"/><use href="#via" x="31" y="359"/><use href="#via" x="383" y="355"/><use href="#via" x="477" y="259"/><use href="#via" x="570" y="173"/><use href="#via" x="625" y="233"/><use href="#via" x="623" y="326"/><use href="#via" x="610" y="346"/><use href="#via" x="524" y="372"/>
+ <g transform="translate(523 293)" stroke-width="4">
+  <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+  <rect x="-32" y="-32" width="64" height="64" rx="8" fill="#103f33" stroke-width="2.6"/>
+  <rect x="-21" y="-21" width="42" height="42" rx="3" fill="#276d57" stroke="#79a77f" stroke-width="1"/>
+  <circle cx="-12" cy="-12" r="2" fill="#f3ce76" stroke="none"/>
+  <path stroke-width="2.5" d="M-13 9h6l6 -13 5 13h8"/>
+ </g>
+</g></svg>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmEdge · Offline crop monitoring | Kayode Fowobaje</title>
+<meta name="description" content="Explore stage classification and sensor estimates for maize and cowpea in northern Ghana. Compare two variety holdouts, review the ESP32 tests and download aggregate results.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://fowobajek.github.io/farmedge/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{const mode=localStorage.getItem('kf-appearance');if(mode==='dark'||(!mode&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch{}</script>
+<style>
+@font-face{font-family:DM;src:url("../assets/dm-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:News;src:url("../assets/newsreader.ttf") format("truetype");font-display:swap}
+@font-face{font-family:News;src:url("../assets/newsreader-italic.ttf") format("truetype");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#faf9f5;--ink:#172e2c;--text:#344e49;--muted:#546762;--line:#cbd6cc;--sea:#086655;--rust:#a1431e;--pad:#e7f0e9;--dot:#c2d1c5;--panel:#fffefa}
+:root[data-theme=dark]{color-scheme:dark;--bg:#112824;--ink:#f2f6e8;--text:#e2eee5;--muted:#b3cabf;--line:#3a5750;--sea:#87dbc4;--rust:#ffb289;--pad:#1d3c34;--dot:#48625a;--panel:#132d28}
+body{margin:0 auto;width:min(1140px,91vw);font:17px/1.6 DM,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-underline-offset:.2em;text-decoration-thickness:1px;font-weight:600}
+a:hover{text-decoration-thickness:2px;color:var(--rust)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+button{color:inherit;cursor:pointer;background:transparent;font:inherit;border:1px solid var(--line);border-radius:50px}
+button:hover{background:var(--pad)}
+nav,footer,.actions,.legend,.choices,.navlinks{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+nav,footer{justify-content:space-between;font-size:15px;padding:24px 0}
+nav{border-bottom:1px solid var(--line)}
+nav a,footer a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
+#mode{font-size:14px;padding:6px 12px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.big{color:var(--ink);font:400 56px/1.04 News,Georgia,serif;letter-spacing:-.036em;text-wrap:balance}
+h1{font-size:clamp(50px,5.5vw,81px);line-height:1.02;margin:16px 0 20px}
+h2{font-size:clamp(37px,3.8vw,52px);margin:7px 0 17px}
+h3{font-size:20px;letter-spacing:-.03em;color:var(--ink)}
+strong,b{color:var(--ink)}
+em{color:var(--sea)}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.145em;color:var(--sea);font-weight:750}
+.hero,.two{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,68px)}
+.hero{padding:clamp(44px,6.6vw,88px) 0}
+.hero img{height:auto;display:block;width:100%;border-radius:13px}
+.hero p{font-size:clamp(18px,1.42vw,21px);line-height:1.5}
+.hero figcaption,small,.minor{font-size:14px;color:var(--muted)}
+.hero figcaption{margin-top:11px}
+.actions{margin-top:24px;font-size:15px}
+.primary{padding:11px 20px;border-radius:32px;background:var(--sea);color:var(--bg);text-decoration:none}
+.primary:hover{background:var(--ink);color:var(--bg)}
+section{padding:58px 0;border-top:1px solid var(--line)}
+p+p{margin-top:14px}
+.two{align-items:start;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr)}
+.choices{gap:7px;margin:26px 0 14px}
+.choices button{padding:7px 16px;font-weight:650;font-size:15px}
+.choices [aria-pressed=true]{color:var(--bg);background:var(--sea);border-color:var(--sea)}
+.visual{border-radius:15px;padding:30px 32px 26px;background:var(--pad);min-width:0}
+.big{font-size:clamp(43px,4.4vw,63px);color:var(--sea)}
+.big small{font:400 .6em News,Georgia,serif;letter-spacing:-.025em}
+#dots{display:grid;grid-template-columns:repeat(19,1fr);gap:clamp(4px,.64vw,10px);margin:22px 0}
+#dots i,.legend i{border-radius:50%;aspect-ratio:1;display:block;background:var(--dot)}
+#dots .ok,.legend .ok{background:var(--sea)}
+.legend{font-size:14px;gap:6px 20px}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:11px}
+#caption{font-size:15px;margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+.table-wrap{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:24px 0 9px}
+th,td{text-align:right;font-size:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+thead th{font-weight:650;color:var(--muted);font-size:14px}
+th:first-child{text-align:left}
+tbody th{font-weight:550}
+tr.focus>*{background:var(--pad);font-weight:720;color:var(--sea)}
+caption{text-align:left;font-size:17px;font-weight:700;color:var(--ink);padding-bottom:6px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:30px}
+.notes p,.device p{margin-top:10px}
+.device{padding:28px;background:var(--pad);border-radius:14px}
+.uncertainty{border-left:3px solid var(--rust);padding-left:23px}
+.uncertainty .label{color:var(--rust);margin-bottom:10px}
+.refs{display:flex;flex-direction:column;align-items:start;gap:12px}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:850px){.hero,.two{grid-template-columns:1fr;gap:30px}h1{font-size:clamp(47px,9vw,71px)}.hero figure{max-width:620px}.hero p{max-width:54ch}section{padding:42px 0}#dots{max-width:460px;gap:8px}body{max-width:660px}.notes{gap:24px}}
+@media(max-width:570px){body{font-size:16px;width:89vw}.notes{grid-template-columns:1fr}nav{font-size:14px;padding:16px 0}.navlinks{gap:13px}#mode{padding:4px 8px;font-size:13px}.hero{padding:40px 0 32px}.visual,.device{padding:22px 19px}#dots{gap:5px}.choices button{padding:7px 12px;font-size:14px}.actions{gap:12px 17px}th,td{font-size:14px;padding:10px 6px}thead th{font-size:13px}.topGit{display:none}.legend{gap:8px}.minor,small{font-size:13px}.uncertainty{padding-left:16px}}
+@media(max-width:350px){.actions{font-size:14px}.choices{gap:5px}.choices button{font-size:13px;padding:7px 10px}.visual{padding:18px 14px}.legend{font-size:12px}th,td{font-size:13px;padding:9px 4px}}
+@media print{body{width:100%;font-size:11pt}nav,button,.actions,.legend,#dots{display:none!important}figure,table,.device{break-inside:avoid}section,.hero{padding:16px 0}h1{font-size:38pt}h2{font-size:23pt}html{print-color-adjust:exact}.hero,.two{grid-template-columns:1fr 1fr}.visual{padding:16px}}
+</style>
+</head>
+<body>
+<nav aria-label="Portfolio"><a href="../#data-science">← Kayode Fowobaje</a><div class="navlinks"><a class="topGit" href="https://github.com/fowobajek/fowobajek.github.io/tree/main/farmedge">GitHub report ↗</a><button type="button" id="mode" hidden>Dark mode</button></div></nav>
+<main>
+<header class="hero">
+<div>
+<div class="label">FarmEdge &nbsp; / &nbsp; Zindi TinyML</div>
+<h1>Tracking crop growth <em>offline</em></h1>
+<p>Can a small device identify the growth stage of maize and cowpea, then estimate height, leaf count and harvest from weekly field readings?</p>
+<div class="actions"><a class="primary" href="#results">Explore results ↓</a><a href="results.csv" download>Download CSV</a></div>
+</div>
+<figure><img src="field.svg" width="640" height="384" alt="Illustration of maize and cowpea with circuit tracks connecting them to a processor."><figcaption>Sumbrungu, northern Ghana · LSACROFT variety trial</figcaption></figure>
+</header>
+<section id="results" aria-labelledby="outcome">
+<div class="two">
+<div>
+<div class="label">01 &nbsp; / &nbsp; Camera</div>
+<h2 id="outcome">Four more stages identified correctly</h2>
+<p>I trained the model on small field photographs and tested it on two groups of crop varieties held out in turn. Across both groups, the final ensemble classified 81 images correctly. The submitted model classified 77.</p>
+<div class="choices" role="group" aria-label="Show results by variety holdout" hidden>
+<button type="button" aria-pressed="true" data-view="both">Both folds</button>
+<button type="button" aria-pressed="false" data-view="a">Fold A</button>
+<button type="button" aria-pressed="false" data-view="b">Fold B</button>
+</div>
+<p class="minor">Each dot represents one photo. Dots are grouped by outcome. The F1 score gives more weight to stages with more examples.</p>
+</div>
+<figure class="visual" aria-live="polite" aria-atomic="true">
+<div class="label" id="scope">Version 05 · Both folds</div>
+<p class="big"><span id="correct">81</span> <small>of <span id="total">113</span> correct</small></p>
+<div id="dots" aria-hidden="true"></div>
+<div class="legend" aria-hidden="true"><span><i class="ok"></i>Correct stage</span><span><i></i>Other stage</span></div>
+<figcaption id="caption">Weighted F1 rose from <strong>0.6724</strong> in 03 to <strong>0.7054</strong> in 05. The pooled score uses all 113 classifications together.</figcaption>
+</figure>
+</div>
+<table>
+<caption>Growth stage classification · Weighted F1 ↑</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Fold A</th><th scope="col">Fold B</th><th scope="col">Pooled</th></tr></thead>
+<tbody><tr><th scope="row">03 · Submitted</th><td>0.7436</td><td>0.5720</td><td>0.6724</td></tr>
+<tr><th scope="row">04 · Research</th><td>0.7511</td><td>0.6095</td><td>0.6896</td></tr>
+<tr class="focus"><th scope="row">05 · Ensemble</th><td>0.7666</td><td>0.6225</td><td>0.7054</td></tr></tbody>
+</table>
+<p class="minor">Higher is better. The research versions were developed after the competition submission limit was reached.</p>
+</section>
+<section aria-labelledby="sensor">
+<div class="two"><div><div class="label">02 &nbsp; / &nbsp; Field sensors</div><h2 id="sensor">Smaller errors in the harvest forecast</h2></div>
+<p>Each weekly record supplied 16 measurements. Compared with 03, the final version reduced yield error by <strong>14.34% in A</strong> and <strong>3.58% in B</strong>. The height and leaf estimates stayed the same. Those gains came in version 04, before I changed the image model.</p></div>
+<table>
+<caption>Sensor predictions · Root mean squared error ↓</caption>
+<thead><tr><th scope="col">Holdout</th><th scope="col">Yield<br>kg / plot</th><th scope="col">Height<br>cm</th><th scope="col">Leaf<br>count</th></tr></thead>
+<tbody><tr><th scope="row">A · 03</th><td>0.3043</td><td>11.50</td><td>3.88</td></tr>
+<tr class="focus"><th scope="row">A · 05</th><td>0.2607</td><td>11.50</td><td>3.88</td></tr>
+<tr><th scope="row">B · 03</th><td>0.4680</td><td>14.67</td><td>5.86</td></tr>
+<tr class="focus"><th scope="row">B · 05</th><td>0.4512</td><td>14.67</td><td>5.86</td></tr></tbody>
+</table>
+<p class="minor">Lower is better. Each visit carried equal weight. Fold A covered 679 readings from 56 visits and B covered 646 from 55. Each plot measured 2 m².</p>
+</section>
+<section aria-labelledby="device">
+<div class="two">
+<div>
+<div class="label">03 &nbsp; / &nbsp; On the device</div><h2 id="device">A model for a classic ESP32</h2>
+<p>I used R and Python to study repeated measurements and combine predictions. The resulting device processes one 96 × 96 photo at a time. It can also estimate three crop measurements from a single sensor record.</p>
+<p>The full-data application used <strong>329,101 bytes of flash</strong> and <strong>44,364 bytes of RAM</strong> under the challenge definition. Actual runtime memory also includes the stack and other allocations.</p>
+</div>
+<div class="device">
+<h3>What the emulator checked</h3>
+<p id="replay">I ran the compiled application in Espressif QEMU. The full-data demonstration returned three image classifications and five sets of sensor predictions. Eight synthetic cases tested the serial interface.</p>
+<p>The emulator confirms that the software runs. Measuring speed and energy consumption requires a physical board.</p>
+</div></div>
+</section>
+<section aria-labelledby="limits">
+<div class="two"><div>
+<div class="label">04 &nbsp; / &nbsp; Interpretation</div>
+<h2 id="limits">Will it work on another farm?</h2>
+<p>The two holdouts guided my model choices. They offer a useful comparison within this trial, but a new site or season could produce different results.</p>
+</div>
+<div class="uncertainty">
+<div class="label">A check on the apparent gain</div>
+<p>Across four other splits of the same observations, weighted F1 <strong>fell from 0.6282 in 04 to 0.6051 in 05</strong>. When I kept visually similar images together, 05 also trailed 04. These checks make the small advantage on the two main folds uncertain.</p>
+<p>The next field test would need independent farms and seasons before anyone relied on these predictions for crop management.</p>
+</div></div>
+</section>
+<section aria-labelledby="record" class="two"><div>
+<div class="label">Competition record</div><h2 id="record">70/100 on Zindi</h2>
+<p>Versions 02 and 03 both received this transcript score. I used all three attempts. <strong>Version 05 has no official score.</strong> All comparisons above are local development results.</p>
+</div>
+<div class="refs">
+<h3>Methods and sources</h3>
+<a href="https://github.com/fowobajek/fowobajek.github.io/tree/main/farmedge">Read the detailed GitHub report ↗</a>
+<a href="results.csv" download>Download the 15 aggregate results (CSV)</a>
+<a href="https://doi.org/10.17632/3wzp9nz3fh.1">LSACROFT variety trial data · CC BY 4.0 ↗</a>
+<a href="https://zindi.world/competitions/farmedge-tinyml-challenge">FarmEdge TinyML Challenge · Zindi ↗</a>
+<p class="minor">Only aggregate findings are public. The competition’s sharing rules limit distribution of the model and code.</p>
+</div></section>
+</main>
+<footer><span>Kayode Fowobaje, PhD · January 2027</span><a href="../#data-science">More data science projects ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement;
+const mode=$('#mode');
+function label(){mode.textContent=root.dataset.theme==='dark'?'Light mode':'Dark mode'}
+label();mode.hidden=false;
+mode.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';label();try{localStorage.setItem('kf-appearance',root.dataset.theme)}catch{}};
+const sets={
+ both:['Both folds',81,113,'0.6724','0.7054','The pooled score uses all 113 classifications together.'],
+ a:['Fold A',45,57,'0.7436','0.7666','One more stage identified correctly than in 03 (44 of 57).'],
+ b:['Fold B',36,56,'0.5720','0.6225','Three more stages identified correctly than in 03 (33 of 56).']
+};
+const controls=document.querySelectorAll('[data-view]');
+function draw(key){
+ const [name,n,total,old,final,detail]=sets[key];
+ for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.view===key));
+ $('#scope').textContent='Version 05 · '+name;$('#correct').textContent=n;$('#total').textContent=total;
+ const dots=document.createDocumentFragment();
+ for(let i=0;i<total;i++){const dot=document.createElement('i');if(i<n)dot.className='ok';dots.append(dot)}
+ $('#dots').replaceChildren(dots);
+ const score=v=>{const el=document.createElement('strong');el.textContent=v;return el};
+ $('#caption').replaceChildren('Weighted F1 rose from ',score(old),' in 03 to ',score(final),' in 05. '+detail)
+}
+for(const button of controls)button.onclick=()=>draw(button.dataset.view);
+$('.choices').hidden=false;draw('both')
+</script>
+</body></html>

@@ -124,12 +124,12 @@ h1 em{letter-spacing:-.042em;padding-right:.035em}
 #case .repo-links{margin-top:16px}
 #case .repo-links a{font-size:15px}
 @media(min-width:961px){
-  .project-grid[data-view="All"] #project-gfap-nfl{grid-column:1/-1;display:grid;grid-template-columns:calc((100% - 50px)/3) 1fr;align-items:center;background:var(--paper-soft);border-radius:14px}
-  .project-grid[data-view="All"] #project-gfap-nfl .project-copy{padding:21px 76px 18px 34px}
-  .project-grid[data-view="All"] #project-gfap-nfl .project-image{height:100%;aspect-ratio:auto;border-radius:14px 0 0 14px}
-  .project-grid[data-view="All"] #project-gfap-nfl .project-image img{position:absolute;inset:0}
-  .project-grid[data-view="All"] #project-gfap-nfl p{max-width:60ch;margin-bottom:12px}
-  .project-grid[data-view="All"] #project-gfap-nfl .circle-link{background:var(--wash);color:var(--accent);right:21px;top:21px}
+  .project-grid[data-view="All"] :is(#project-gfap-nfl,#project-farmedge){grid-column:1/-1;display:grid;grid-template-columns:calc((100% - 50px)/3) 1fr;align-items:center;background:var(--paper-soft);border-radius:14px}
+  .project-grid[data-view="All"] :is(#project-gfap-nfl,#project-farmedge) .project-copy{padding:21px 76px 18px 34px}
+  .project-grid[data-view="All"] :is(#project-gfap-nfl,#project-farmedge) .project-image{height:100%;aspect-ratio:auto;border-radius:14px 0 0 14px}
+  .project-grid[data-view="All"] :is(#project-gfap-nfl,#project-farmedge) .project-image img{position:absolute;inset:0}
+  .project-grid[data-view="All"] :is(#project-gfap-nfl,#project-farmedge) p{max-width:60ch;margin-bottom:12px}
+  .project-grid[data-view="All"] :is(#project-gfap-nfl,#project-farmedge) .circle-link{background:var(--wash);color:var(--accent);right:21px;top:21px}
 }
 .recap{position:relative;isolation:isolate;overflow:hidden;margin-top:56px;background:#0d3835;color:#f8fbf6;border-radius:17px;min-height:198px;padding:39px 4.7% 38px 26%;gap:24px;justify-content:space-between}
 .recap-art{position:absolute;left:0;top:50%;width:25%;transform:translateY(-45%);transition:transform .8s cubic-bezier(.16,.7,.3,1)}
