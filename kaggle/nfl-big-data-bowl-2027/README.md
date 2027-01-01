@@ -22,6 +22,6 @@ NFL_DATA=/path/to/extracted/files Rscript analysis.R
 
 The script generates 26 tables and six charts under `results/`. Its 28 R code blocks match the public Kaggle notebook. The notebook runs them through rpy2. No competition files are included in this repository.
 
-**Credits.** Analysis by Fowobaje R. Kayode, with AI assistance. The public notebook code is available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Data credit goes to Michael Lopez, Ally Blake, Tom Bliss, Addison Howard and Paul Mooney, NFL Big Data Bowl 2027, Kaggle, 2026. Data use is subject to the competition terms.
+**Credits.** Analysis by Fowobaje R. Kayode. The public notebook code is available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Data credit goes to Michael Lopez, Ally Blake, Tom Bliss, Addison Howard and Paul Mooney, NFL Big Data Bowl 2027, Kaggle, 2026. Data use is subject to the competition terms.
 
 [All three projects](../README.md)
