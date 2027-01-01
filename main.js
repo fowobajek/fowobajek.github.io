@@ -89,16 +89,30 @@ drawField()
 function choose(button,group){
   for(const b of $$('button',group))b.setAttribute('aria-pressed',String(b===button))
 }
-const groups=$('#subjects')
-for(const button of $$('button',groups)){
-  button.addEventListener('click',()=>{
-    choose(button,groups)
-    const subject=button.dataset.subject
-    for(const card of cards)card.hidden=!(subject==='All'||card.dataset.subject===subject)
-    $('#projects-status').textContent=cards.filter(c=>!c.hidden).length+' projects shown. '+(subject==='All'?'All subjects':subject)+'.'
-    updateNav()
-  })
+const groups=$('#subjects'), grid=$('.project-grid')
+const filters=$$('button',groups)
+const subjectHash=b=>b.dataset.subject==='All'?'#research':'#'+b.dataset.subject.toLowerCase().replaceAll(' ','-')
+function filterProjects(button){
+  choose(button,groups)
+  const subject=button.dataset.subject
+  grid.dataset.view=subject
+  // Keep the four additions together at the start of their own subject views.
+  const order=subject==='All'?cards:cards.slice().sort((a,b)=>Number(b.matches('.repo'))-Number(a.matches('.repo')))
+  for(const card of order)card.hidden=!(subject==='All'||card.dataset.subject===subject)
+  grid.replaceChildren(...order)
+  $('#projects-status').textContent=cards.filter(c=>!c.hidden).length+' projects shown. '+(subject==='All'?'All subjects':subject)+'.'
+  updateNav()
 }
+function visitSubject(){
+  const match=filters.find(b=>subjectHash(b)===location.hash)
+  if(match)filterProjects(match)
+}
+for(const button of filters)button.addEventListener('click',()=>{
+  filterProjects(button)
+  try{history.replaceState(null,'',subjectHash(button))}catch{/* File previews can restrict history. */}
+})
+window.addEventListener('hashchange',visitSubject)
+visitSubject()
 function showData(p,k){
   const d=p.data[k],out=$('#figure-content')
   let result=''
@@ -108,7 +122,7 @@ function showData(p,k){
     if(d.scale)result+='<span class="scale">'+html(d.scale)+'</span>'
   }else if(p.chart==='timeline'){
     result='<div class="line-chart" aria-hidden="true">'+p.picks.map((label,j)=>'<span class="'+(j===k?'highlight':'')+'">'+label+' yrs</span>').join('')+'</div>'
-  }else if(p.chart==='skip'){
+  }else if(p.chart==='skip'||p.chart==='guide'){
     result='<div class="flow">'+d.flow.map(t=>'<span>'+html(t)+'</span>').join(icon('right'))+'</div>'
   }else if(p.chart==='speech'){
     result='<div class="pairs"><strong>'+d.value+'</strong> speeches '+icon('right')+' <strong>'+d.value*(d.value-1)/2+'</strong> pairs</div>'
@@ -124,6 +138,17 @@ function showProject(project){
     p.picks.map((label,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+html(label)+'</button>').join('')+
     '</div><div id="figure-content" aria-live="polite" aria-atomic="true"></div></div><p>'+html(p.takeaway)+'</p>'+
     '<div class="case-footer"><span class="method">'+html(p.methods)+'</span>'+source+'</div>'
+  if(p.home){
+    const buttons=document.querySelector('#project-'+p.slug+' .repo-links').cloneNode(true)
+    if(p.references){
+      const references=$('a',buttons).cloneNode(true)
+      references.href=p.references
+      references.removeAttribute('aria-label')
+      references.firstChild.textContent='References'
+      buttons.insertBefore(references,buttons.lastElementChild)
+    }
+    $('.exhibit',caseDialog).before(buttons)
+  }
   const group=$('.choices',caseDialog)
   $$('button',group).forEach((b,k)=>b.addEventListener('click',()=>{choose(b,group);showData(p,k)}))
   showData(p,0)
