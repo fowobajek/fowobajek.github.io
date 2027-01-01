@@ -51,6 +51,8 @@ I used R and Python to study the repeated field measurements and combine several
 
 ## Device checks
 
+Each development fold also ran from a fresh boot with its own ESP32 firmware. All 113 stage outputs and 1,325 sensor outputs agreed with the corresponding portable models. This counts agreement between implementations. The measured number of correct stages was 81. Relative to the challenge reference, application flash fell by 51.85% on A and 52.00% on B. I discarded one interrupted transfer in A and three in B, then replayed each affected workload in full.
+
 The full-data application occupied **329,101 bytes** of flash. The challenge's RAM measure was **44,364 bytes**, comprising 16,716 static bytes and a 27,648-byte image buffer. This measure leaves out the stack and additional runtime allocations.
 
 The compiled demonstration ran in Espressif QEMU for a classic ESP32. A complete run returned three photo classifications and five sensor predictions. Eight additional synthetic cases checked the serial interface. An earlier interrupted transfer was discarded and the demonstration restarted. Virtual timing does not measure power consumption or establish speed on a physical board.
